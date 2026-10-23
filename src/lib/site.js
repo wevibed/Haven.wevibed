@@ -1,6 +1,7 @@
 export const SITE = {
   brand: "CENACLE COMPUTERS",
   shortBrand: "CENACLE COMPUTERS",
+  logo: "/brand/cenacle-computers-logo.webp",
   tagline: "All brands on board",
   eyebrow: "Computers · Accessories · Repairs",
   subtagline: "Laptops, computer accessories, software and reliable repair services for work, study and everyday life.",
@@ -19,6 +20,7 @@ export const SITE = {
 // Real photos of the shop (supplied by the client). Used for banners only — never as product images.
 export const IMAGES = {
   hero: "/shop/cenacle-shop-entrance.webp",
+  laptopHero: "/brand/cenacle-laptop-hero.webp",
   shop: "/shop/cenacle-shop-interior.webp",
   entrance: "/shop/cenacle-shop-entrance.webp",
 };
