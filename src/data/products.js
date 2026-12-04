@@ -39,6 +39,19 @@ const rows = [
   { id: "mifi-router", name: "MiFi Router", price: 35, category: "Cables & Connectivity", images: ["mifi-router-1"], imageNote: "Low-resolution client catalogue thumbnail", description: "Portable MiFi router. Supports multiple service providers as listed." },
   { id: "usb-c-multiport-hub", name: "4-in-1 Multiport USB-C Hub", price: 40, category: "Cables & Connectivity", images: ["usb-c-multiport-hub-1"], imageNote: "Representative hub; the pictured unit has extra ports", description: "USB-C hub with HDMI, VGA, USB and Ethernet as listed.", internalNote: "Photo shows a hub with extra ports (SD, audio); swap for a photo of your actual 4-in-1." },
 
+  // ---------- NETWORKING (added 2 Nov client price list; photos supplied by client) ----------
+  { id: "cudy-ax3000-outdoor-ap", name: "Cudy AX3000 Outdoor WiFi 6 Access Point", price: 110, category: "Networking", images: ["cudy-ax3000-outdoor-ap-1"], description: "Cudy AX3000 high-power outdoor WiFi 6 access point, up to 320 m coverage." },
+  { id: "cudy-ac1200-wifi6-router", name: "Cudy AC1200 Gigabit Dual-Band WiFi 6 Router", price: 35, category: "Networking", images: ["cudy-ac1200-wifi6-router-1"], description: "Cudy AC1200 gigabit dual-band WiFi 6 router." },
+  { id: "cudy-re1200-range-extender", name: "Cudy RE1200 Dual-Band Range Extender", price: 30, category: "Networking", images: ["cudy-re1200-range-extender-1"], description: "Cudy RE1200 dual-band WiFi range extender." },
+  { id: "cudy-ac1200-mesh-system", name: "Cudy AC1200 Whole Home Mesh WiFi System", price: 130, category: "Networking", images: ["cudy-ac1200-mesh-system-1"], description: "Cudy AC1200 whole-home mesh WiFi system with dual-band router and range extender." },
+  { id: "cudy-5-port-switch", name: "Cudy 5-Port Desktop Switch", price: 15, category: "Networking", images: ["cudy-5-port-switch-1"], description: "Cudy 5-port 10/100/1000 Mbps desktop switch." },
+  { id: "cudy-ac1200-ceiling-ap", name: "Cudy AC1200 Ceiling Mount Access Point", price: 50, category: "Networking", images: ["cudy-ac1200-ceiling-ap-1"], description: "Cudy AC1200 ceiling-mount WiFi access point." },
+  { id: "cudy-ac2000-lte-router", name: "Cudy AC2000 4G LTE Router", price: 60, category: "Networking", images: ["cudy-ac2000-lte-router-1"], description: "Cudy AC2000 dual-band 4G LTE WiFi router with SIM slot." },
+  { id: "cat6-outdoor-cable", name: "Cat6 Outdoor Cable", price: 90, category: "Networking", images: ["cat6-outdoor-cable-1"], imageNote: "Low-resolution client photo", description: "Cat6 outdoor network cable.", internalNote: "Confirm the $90 is per roll and the roll length before sale; confirm per-metre price." },
+  { id: "cat6-indoor-cable", name: "Cat6 Indoor Cable", price: 80, category: "Networking", images: ["cat6-indoor-cable-1"], description: "Cat6 indoor network cable.", internalNote: "Confirm the $80 is per roll and the roll length before sale; confirm per-metre price." },
+  { id: "rj45-connectors", name: "RJ45 Connectors", price: 0.1, category: "Networking", images: ["rj45-connectors-1"], description: "RJ45 network connectors, priced each.", internalNote: "Price is per piece." },
+  { id: "rj45-boots", name: "RJ45 Boots", price: 0.1, category: "Networking", images: ["rj45-boots-1"], description: "RJ45 connector boots, priced each.", internalNote: "Price is per piece." },
+
   // ---------- STORAGE & COMPONENTS ----------
   { id: "1tb-hard-drive", name: "1TB Internal Hard Drive", price: 35, category: "Storage & Components", images: ["1tb-internal-hard-drive-1"], description: "1TB internal 2.5-inch hard drive." },
   { id: "500gb-hard-drive", name: "500GB Internal Hard Drive", price: 20, category: "Storage & Components", images: ["500gb-internal-hard-drive-1"], description: "500GB internal hard drive.", internalNote: "Photo shows a 2.5-inch drive; capacity is not readable on it." },
@@ -82,9 +95,11 @@ export const PRODUCTS = rows.map((r) => {
   };
 });
 
-export const CATEGORY_ORDER = ["Laptops", "Laptop Accessories", "Cables & Connectivity", "Storage & Components", "Peripherals & Gaming", "Smartwatches", "Software & Games", "Repairs & Services"];
+export const CATEGORY_ORDER = ["Laptops", "Laptop Accessories", "Cables & Connectivity", "Networking", "Storage & Components", "Peripherals & Gaming", "Smartwatches", "Software & Games", "Repairs & Services"];
 
-export const formatPrice = (p) => p.price ? `${p.priceFrom ? "From " : ""}US$${Number(p.price).toLocaleString("en-US")}` : "Ask for price";
+export const formatMoney = (n) => Number(n).toLocaleString("en-US", { minimumFractionDigits: Number(n) % 1 ? 2 : 0, maximumFractionDigits: 2 });
+
+export const formatPrice = (p) => p.price ? `${p.priceFrom ? "From " : ""}US$${formatMoney(p.price)}` : "Ask for price";
 
 export const Product = {
   async filter(query = {}, _sort, limit) { const items = PRODUCTS.filter(p => Object.entries(query).every(([k,v]) => p[k] === v)); return limit ? items.slice(0, limit) : items; },

@@ -69,11 +69,11 @@ export default function ShopByCategory() {
           <Link to="/shop" className="hidden items-center gap-2 text-sm font-semibold text-tech-blue md:flex">View All <ArrowRight className="h-4 w-4" /></Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-3 md:gap-5">
           {CATEGORIES.map((category) => {
             const count = categoryCount(category.name);
             return (
-              <Link to={`/shop?cat=${encodeURIComponent(category.name)}`} key={category.name} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+              <Link to={`/shop?cat=${encodeURIComponent(category.name)}`} key={category.name} className="last:odd:col-span-2 md:last:odd:col-span-1 group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
                 <div className="aspect-[1.35] overflow-hidden bg-slate-100">
                   <Image src={category.image} alt={category.name} fittingType="fill" loading="lazy" className={`h-full w-full bg-white transition-transform duration-500 group-hover:scale-105 ${category.image.startsWith("/shop/") ? "object-cover" : "object-contain p-2"}`} />
                 </div>
